@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1020"><meta name="description" content="Practice interviews with adaptive AI questions and feedback.">
+  <title>Interview Coach AI</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar"><a class="brand" href="/"><span class="brand-mark">✦</span><span>Interview Coach <em>AI</em></span></a><span class="top-pill"><span class="live-dot"></span> AI PRACTICE STUDIO</span></header>
+  <main>
+    <section id="setup" class="hero-layout">
+      <div class="hero-copy"><div class="eyebrow"><span class="eyebrow-line"></span> YOUR NEXT OPPORTUNITY STARTS HERE</div><h1>Practice with purpose.<br><span>Interview with confidence.</span></h1><p class="hero-desc">A smarter interview practice space with adaptive questions, meaningful feedback, and a clear plan to improve.</p>
+        <div class="feature-row"><div class="feature-icon">✧</div><div><strong>Adaptive questions</strong><small>Questions respond to your answers</small></div></div><div class="feature-row"><div class="feature-icon">◈</div><div><strong>Detailed evaluation</strong><small>Understand strengths and next steps</small></div></div><div class="feature-row"><div class="feature-icon">↗</div><div><strong>Progress report</strong><small>Finish with a practical improvement plan</small></div></div>
+      </div>
+      <div class="panel setup-panel"><div class="panel-kicker">LET'S GET YOU READY</div><h2>Set up your interview</h2><p class="subtle">Choose your focus and we'll take it from there.</p>
+        <form id="setup-form"><label for="interview-type">Interview type</label><select id="interview-type"><option>HR</option><option>Technical</option><option>Python</option><option>Java</option><option>JavaScript</option><option>SQL</option><option>Web Development</option><option>Technical Web Development</option><option>Cybersecurity</option><option>Fresher</option><option>Data Analytics</option><option>General Software Engineering</option></select>
+          <label>Difficulty level</label><div class="segmented" id="difficulty"><button type="button" class="selected" data-value="Easy">Easy</button><button type="button" data-value="Medium">Medium</button><button type="button" data-value="Hard">Hard</button></div>
+          <label for="question-count">Interview length</label><input id="question-count" type="number" min="1" value="10" inputmode="numeric" required aria-describedby="question-count-help"><small id="question-count-help">Choose any positive question count within the configured server maximum.</small>
+          <button class="primary-btn" type="submit" id="start-btn">Start interview <span>↗</span></button><p class="privacy-note">✦ Your practice session is ready when you are.</p>
+        </form>
+      </div>
+    </section>
+    <section id="interview" class="hidden">
+      <div class="session-heading"><div><div class="eyebrow">INTERVIEW IN PROGRESS</div><h1>One question at a time.</h1><p class="subtle" id="session-meta">Technical · Easy</p></div><button class="ghost-btn" id="end-btn">End interview</button></div>
+      <div class="progress-wrap"><div class="progress-label"><span id="progress-text">QUESTION 1 OF 5</span><span id="progress-percent">0% COMPLETE</span></div><div class="progress-track"><div id="progress-bar"></div></div></div>
+      <div class="interview-grid"><div class="panel question-panel"><div class="question-top"><span class="question-badge">✦ CURRENT QUESTION</span><span class="difficulty-chip" id="question-difficulty">EASY</span></div><h2 id="question-text">Loading your first question…</h2><p class="answer-hint">Take a moment to structure your thoughts. A clear explanation and a relevant example can help.</p><label for="answer-input">Your answer</label><textarea id="answer-input" rows="7" placeholder="Type your answer here…"></textarea><div class="answer-bottom"><span id="char-count">0 characters</span><button class="primary-btn" id="submit-btn">Submit answer <span>↗</span></button></div><div id="answer-error" class="error-message hidden"></div></div>
+        <aside class="panel tips-panel"><div class="panel-kicker">QUICK REMINDER</div><h3>Build a strong answer</h3><div class="tip-step"><span>01</span><div><strong>Make your point</strong><small>Start with the core idea.</small></div></div><div class="tip-step"><span>02</span><div><strong>Explain it</strong><small>Show your understanding.</small></div></div><div class="tip-step"><span>03</span><div><strong>Add an example</strong><small>Connect it to real use.</small></div></div><div class="tip-callout">There is no need to rush. Focus on being clear, relevant, and specific.</div></aside></div>
+      <div id="evaluation" class="panel evaluation-panel hidden"><div class="panel-kicker">ANSWER FEEDBACK</div><div class="score-row"><div><h2>Here's how you did</h2><p class="subtle">Use this feedback to strengthen your next answer.</p></div><div class="score-circle"><strong id="score-value">—</strong><span>/ 10</span></div></div><div class="score-grid" id="score-grid"></div><div class="feedback-columns"><div><h3>What went well</h3><p id="good-text"></p></div><div><h3>What to improve</h3><p id="improve-text"></p></div></div><div class="learning-tip"><strong>✧ Learning tip</strong><p id="tip-text"></p></div><details><summary>View a sample answer</summary><p id="ideal-answer"></p></details><button class="primary-btn next-btn" id="next-btn">Continue to next question <span>→</span></button></div>
+    </section>
+    <section id="report" class="hidden"><div class="report-header"><div class="eyebrow">SESSION COMPLETE</div><h1>Your practice. <span>Your progress.</span></h1><p class="subtle">Review your performance and use the recommendations for your next round.</p></div><div class="report-stats" id="report-stats"></div><div class="panel report-panel"><h2>Performance breakdown</h2><div id="dimension-bars" class="dimension-bars"></div></div><div class="report-columns"><div class="panel"><h3>✦ Strengths</h3><ul id="strength-list"></ul></div><div class="panel"><h3>↗ Areas to improve</h3><ul id="improve-list"></ul></div></div><div class="panel report-panel"><h2>Your preparation plan</h2><ul id="recommendation-list"></ul></div><button class="primary-btn restart-btn" id="restart-btn">Start another interview <span>↗</span></button></section>
+    <div id="toast" role="status" class="toast hidden"></div>
+  </main>
+  <footer><span>INTERVIEW COACH AI</span><span>Practice • Reflect • Improve</span></footer>
+</div><script src="{{ url_for('static', filename='app.js') }}"></script>
+</body></html>

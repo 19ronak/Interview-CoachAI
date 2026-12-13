@@ -1,0 +1,42 @@
+services:
+  - type: web
+    name: interview-coach-ai-api
+    runtime: python
+    buildCommand: pip install -r backend/requirements.txt
+    startCommand: uvicorn backend.app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    disk:
+      name: interview-coach-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash-lite
+      - key: AI_REQUEST_TIMEOUT_SECONDS
+        value: "120"
+      - key: AI_MAX_RETRIES
+        value: "2"
+      - key: INTERVIEW_MAX_QUESTIONS
+        value: "100"
+      - key: INTERVIEW_MAX_ANSWER_CHARS
+        value: "100000"
+      - key: INTERVIEW_SESSION_TTL_HOURS
+        value: "24"
+      - key: INTERVIEW_MAX_FOLLOWUPS_PER_QUESTION
+        value: "2"
+      - key: INTERVIEW_DB_PATH
+        value: /var/data/interviews.sqlite3
+      - key: FRONTEND_ORIGINS
+        value: https://interview-coach-ai-web.onrender.com
+
+  - type: web
+    name: interview-coach-ai-web
+    runtime: node
+    rootDir: frontend
+    buildCommand: npm ci && npm run build
+    startCommand: npm run start -- --hostname 0.0.0.0
+    envVars:
+      - key: NEXT_PUBLIC_API_URL
+        value: https://interview-coach-ai-api.onrender.com

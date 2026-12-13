@@ -1,0 +1,9 @@
+openai
+python-dotenv
+Flask
+gunicorn
+fastapi
+uvicorn
+pydantic
+python-multipart
+httpx

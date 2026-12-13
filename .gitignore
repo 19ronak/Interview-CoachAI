@@ -1,0 +1,30 @@
+__pycache__/
+*.pyc
+
+.venv/
+venv/
+
+.env
+
+.vscode/
+.idea/
+
+*.log
+# Python virtual environments
+.venv/
+.venv_old/
+backend/.venv/
+
+
+# Next.js frontend
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/.env.local
+frontend/.env.*.local
+
+# Local application data
+data/*.sqlite3
+
+# TypeScript incremental build cache
+*.tsbuildinfo
